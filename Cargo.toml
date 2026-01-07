@@ -1,0 +1,10 @@
+[workspace]
+resolver = "2"
+members = ["crates/pricing-core", "crates/pricing-service", "crates/pricing-wasm"]
+
+[workspace.package]
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
