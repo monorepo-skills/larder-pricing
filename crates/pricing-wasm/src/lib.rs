@@ -22,7 +22,7 @@ struct JsQuote {
 }
 
 #[wasm_bindgen(js_name = quoteBasket)]
-pub fn quote_basket(lines: JsValue) -> Result<JsValue, JsError> {
+pub fn quote_basket(lines: JsValue, promo_codes: Vec<String>) -> Result<JsValue, JsError> {
     let lines: Vec<JsLine> = serde_wasm_bindgen::from_value(lines)?;
     let lines: Vec<Line> = lines
         .into_iter()
@@ -32,7 +32,7 @@ pub fn quote_basket(lines: JsValue) -> Result<JsValue, JsError> {
             quantity: l.quantity,
         })
         .collect();
-    let q = pricing_core::quote(&lines, &[]);
+    let q = pricing_core::quote(&lines, &promo_codes);
     Ok(serde_wasm_bindgen::to_value(&JsQuote {
         subtotal_minor: q.subtotal_minor,
         discount_minor: q.discount_minor,
