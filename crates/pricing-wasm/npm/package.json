@@ -1,6 +1,6 @@
 {
   "name": "@larder/pricing-wasm",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Larder pricing engine (Rust) compiled to WebAssembly. Built by wasm-pack; this file is the publish template.",
   "type": "module",
   "main": "pricing_wasm.js",
