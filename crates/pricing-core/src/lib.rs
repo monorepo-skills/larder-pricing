@@ -11,11 +11,19 @@ pub struct Line {
     pub sku: String,
     pub unit_price_minor: i64,
     pub quantity: i64,
+    /// Price of the item picked instead, when the ordered one was out of stock.
+    #[serde(default)]
+    pub substitute_price_minor: Option<i64>,
 }
 
 impl Line {
+    /// A substituted item is charged at the lower of the two prices.
     pub fn total(&self) -> i64 {
-        self.unit_price_minor * self.quantity
+        let unit = match self.substitute_price_minor {
+            Some(sub) => sub.min(self.unit_price_minor),
+            None => self.unit_price_minor,
+        };
+        unit * self.quantity
     }
 }
 
@@ -77,5 +85,16 @@ mod tests {
     fn split_always_adds_up() {
         let shares = split_discount(&[333, 333, 334], 100);
         assert_eq!(shares.iter().sum::<i64>(), 100);
+    }
+
+    #[test]
+    fn substitutes_charge_the_lower_price() {
+        let line = Line {
+            sku: "oat-milk-1l".into(),
+            unit_price_minor: 219,
+            quantity: 2,
+            substitute_price_minor: Some(249),
+        };
+        assert_eq!(line.total(), 438);
     }
 }

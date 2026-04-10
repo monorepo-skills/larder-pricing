@@ -30,6 +30,7 @@ pub fn quote_basket(lines: JsValue, promo_codes: Vec<String>) -> Result<JsValue,
             sku: l.sku,
             unit_price_minor: l.unit_price_minor,
             quantity: l.quantity,
+            substitute_price_minor: None,
         })
         .collect();
     let q = pricing_core::quote(&lines, &promo_codes);
