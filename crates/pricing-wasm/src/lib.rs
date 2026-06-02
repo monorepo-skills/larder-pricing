@@ -7,7 +7,7 @@ use wasm_bindgen::prelude::*;
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
 struct JsLine {
-    sku: String,
+    product_id: String,
     unit_price_minor: i64,
     quantity: i64,
 }
@@ -27,7 +27,7 @@ pub fn quote_basket(lines: JsValue, promo_codes: Vec<String>) -> Result<JsValue,
     let lines: Vec<Line> = lines
         .into_iter()
         .map(|l| Line {
-            sku: l.sku,
+            product_id: l.product_id,
             unit_price_minor: l.unit_price_minor,
             quantity: l.quantity,
             substitute_price_minor: None,

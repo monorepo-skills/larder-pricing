@@ -8,7 +8,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Debug, Clone, Deserialize, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Line {
-    pub sku: String,
+    pub product_id: String,
     pub unit_price_minor: i64,
     pub quantity: i64,
     /// Price of the item picked instead, when the ordered one was out of stock.
@@ -90,7 +90,7 @@ mod tests {
     #[test]
     fn substitutes_charge_the_lower_price() {
         let line = Line {
-            sku: "oat-milk-1l".into(),
+            product_id: "oat-milk-1l".into(),
             unit_price_minor: 219,
             quantity: 2,
             substitute_price_minor: Some(249),
