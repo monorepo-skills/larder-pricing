@@ -58,7 +58,7 @@ pub fn split_discount(line_totals: &[i64], discount: i64) -> Vec<i64> {
     }
     let mut shares: Vec<i64> = line_totals
         .iter()
-        .map(|&x| round_half_up(discount * x, total))
+        .map(|&x| round_half_even(discount * x, total))
         .collect();
     // Give any rounding remainder to the largest line so the shares add up.
     let remainder = discount - shares.iter().sum::<i64>();
@@ -72,14 +72,26 @@ pub fn split_discount(line_totals: &[i64], discount: i64) -> Vec<i64> {
     shares
 }
 
-/// Integer division of non-negative numbers, rounding ties up.
-fn round_half_up(num: i64, den: i64) -> i64 {
-    (2 * num + den) / (2 * den)
+/// Integer division of non-negative numbers, rounding ties to even.
+fn round_half_even(num: i64, den: i64) -> i64 {
+    let q = num / den;
+    let r = num % den;
+    match (2 * r).cmp(&den) {
+        std::cmp::Ordering::Less => q,
+        std::cmp::Ordering::Greater => q + 1,
+        std::cmp::Ordering::Equal => q + (q % 2),
+    }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn rounds_half_to_even() {
+        assert_eq!(round_half_even(5, 2), 2);
+        assert_eq!(round_half_even(7, 2), 4);
+    }
 
     #[test]
     fn split_always_adds_up() {
